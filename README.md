@@ -29,5 +29,6 @@ I study computer science at the National University of Singapore, where I specia
 ## Contributions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
-  <img alt="A snake weaving through my GitHub contributions" src="./assets/snake.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/raynor-koh/raynor-koh/main/assets/snake-dark.svg">
+  <img alt="A snake weaving through my GitHub contributions" src="https://raw.githubusercontent.com/raynor-koh/raynor-koh/main/assets/snake.svg" width="100%">
+</picture>
