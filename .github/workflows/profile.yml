@@ -1,0 +1,49 @@
+name: Refresh profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 1,13 * * *"
+  push:
+    paths:
+      - README.md
+      - .github/workflows/profile.yml
+      - .github/posts.py
+
+permissions:
+  contents: write
+
+concurrency: refresh-profile
+
+jobs:
+  refresh:
+    if: github.repository == 'raynor-koh/raynor-koh' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate contribution snakes
+        id: snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake.svg
+            assets/snake-dark.svg?palette=github-dark
+      - name: Refresh articles
+        id: posts
+        if: "!cancelled()"
+        run: python3 .github/posts.py
+      - name: Save successful updates
+        if: "!cancelled()"
+        run: |
+          if [[ '${{ steps.snake.outcome }}' == success ]]; then
+            git add assets/snake.svg assets/snake-dark.svg
+          fi
+          if [[ '${{ steps.posts.outcome }}' == success ]]; then
+            git add README.md
+          fi
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh GitHub profile"
+          git push
