@@ -1,5 +1,5 @@
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 import re
 
@@ -27,6 +27,10 @@ def refresh(readme, feed):
 
 if __name__ == "__main__":
     path = Path("README.md")
-    with urlopen(f"{SITE}/rss.xml", timeout=20) as response:
+    request = Request(f"{SITE}/rss.xml", headers={
+        "User-Agent": "RaynorProfile/1.0 (+https://github.com/raynor-koh)",
+        "Accept": "application/rss+xml, application/xml",
+    })
+    with urlopen(request, timeout=20) as response:
         updated = refresh(path.read_text(encoding="utf-8"), response.read())
     path.write_text(updated, encoding="utf-8")
