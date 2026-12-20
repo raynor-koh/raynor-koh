@@ -17,3 +17,17 @@ I study computer science at the National University of Singapore, where I specia
 ![FastAPI](https://img.shields.io/badge/FastAPI-00786B?style=flat-square) ![Flask](https://img.shields.io/badge/Flask-343B46?style=flat-square) ![LangGraph](https://img.shields.io/badge/LangGraph-215A53?style=flat-square) ![React](https://img.shields.io/badge/React-166783?style=flat-square) ![Next.js](https://img.shields.io/badge/Next.js-252A34?style=flat-square)
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square) ![pgvector](https://img.shields.io/badge/pgvector-514593?style=flat-square) ![MongoDB](https://img.shields.io/badge/MongoDB-14663D?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-145DAE?style=flat-square) ![AWS](https://img.shields.io/badge/AWS-814A12?style=flat-square)
+
+## Latest writing
+
+<!-- posts:start -->
+- [Computer Networks Notes](https://www.raynorkoh.dev/blog/networking-interview-notes/)
+- [Database Notes](https://www.raynorkoh.dev/blog/database-notes/)
+- [From automatic box counts to human review](https://www.raynorkoh.dev/blog/human-ai-review-websockets/)
+<!-- posts:end -->
+
+## Contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
+  <img alt="A snake weaving through my GitHub contributions" src="./assets/snake.svg" width="100%">
